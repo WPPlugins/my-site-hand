@@ -28,6 +28,7 @@ $my_site_hand_disabled_abs = (array) get_option('mysitehand_disabled_abilities',
 // calls, but they are not registered abilities, so they need their own label.
 $my_site_hand_pseudo_abilities = [
 	'my-site-hand/quick-fix' => __('Quick Fix', 'my-site-hand'),
+	'my-site-hand/ai-bulk-fix' => __('AI Bulk Fix', 'my-site-hand'),
 ];
 
 // Site Health — the one thing on this page that needs no setup at all.

@@ -10,6 +10,22 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// The AI settings go regardless of the opt-in below. The API key is a
+// credential for someone else's paid service; it must not outlive the plugin
+// that was trusted with it. Re-pasting a key after a reinstall is a small
+// price for that.
+$my_site_hand_ai_options = [
+	'mysitehand_ai_provider',
+	'mysitehand_ai_api_key',
+	'mysitehand_ai_model',
+	'mysitehand_ai_daily_cap',
+	'mysitehand_ai_usage',
+];
+
+foreach ( $my_site_hand_ai_options as $my_site_hand_ai_option ) {
+	delete_option( $my_site_hand_ai_option );
+}
+
 // Only delete data if the user opted in.
 $my_site_hand_delete = get_option( 'mysitehand_delete_data_on_uninstall', false );
 
@@ -46,6 +62,12 @@ $my_site_hand_options = [
 	'mysitehand_weekly_report_email',
 	'mysitehand_report_frequency',
 	'mysitehand_cron_scan_progress',
+	// Already removed above; listed so this array stays the full inventory.
+	'mysitehand_ai_provider',
+	'mysitehand_ai_api_key',
+	'mysitehand_ai_model',
+	'mysitehand_ai_daily_cap',
+	'mysitehand_ai_usage',
 ];
 
 foreach ( $my_site_hand_options as $my_site_hand_option ) {

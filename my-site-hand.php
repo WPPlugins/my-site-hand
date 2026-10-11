@@ -2,8 +2,8 @@
 /**
  * Plugin Name: My Site Hand (AI)
  * Plugin URI:  https://wordpress.org/plugins/my-site-hand
- * Description: Let Claude, Cursor, and AI assistants write posts, manage WooCommerce, optimize SEO, and run diagnostics on your site using simple natural language.
- * Version:     1.2.0
+ * Description: Find broken links, missing alt text and SEO gaps in 30 seconds, then fix them right in the report or let AI fix them all at once. Also connects Claude, Cursor and VS Code to your site over MCP.
+ * Version:     1.3.0
  * Author:      BuiltByTanin
  * Author URI:  https://github.com/taninrahman21
  * License:     GPL-2.0-or-later
@@ -21,7 +21,7 @@ defined('ABSPATH') || exit;
 /**
  * My Site Hand (AI) Plugin Constants.
  */
-define('MYSITEHAND_VERSION', '1.2.0');
+define('MYSITEHAND_VERSION', '1.3.0');
 define('MYSITEHAND_DB_VERSION', '1.3.0');
 define('MYSITEHAND_MIN_PHP', '8.1');
 define('MYSITEHAND_PATH', plugin_dir_path(__FILE__));

@@ -1,174 +1,202 @@
-=== My Site Hand – Broken Link Checker, Alt Text & Site Health Audit ===
+=== My Site Hand – Site Health Scan, Broken Links & AI Alt Text Fixer ===
 Contributors: builtbytanin
-Tags: broken link checker, alt text, site health, accessibility, seo audit
+Tags: site health, broken links, alt text, seo audit, mcp
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Find broken links, missing alt text and missing meta descriptions in 30 seconds, then fix them inline. No setup, no API key.
+Find broken links, missing alt text and SEO gaps in 30 seconds. Fix them right in the report, or let AI fix them all at once. No setup.
 
 == Description ==
 
-**Scan your WordPress site for broken links, missing image alt text, missing SEO meta descriptions and accessibility problems — and fix them without leaving the report.**
+**Most site owners do not know what is wrong with their site until a visitor, a client or Google tells them.** My Site Hand tells you first — and then helps you fix it without leaving the page.
 
-Activate the plugin and it starts scanning straight away. No token, no API key, no Node.js, no terminal. About thirty seconds later you get a health score out of 100 and a list of real problems on your own site.
+Activate it and your first scan starts by itself. About 30 seconds later you have a health score out of 100 and a plain-language list of the real problems on your site: dead links, images with no alt text, pages with no meta description, files slowing you down, and settings that leave you exposed.
 
-### What it finds
+Then you fix them. Type the missing alt text straight into the report. Replace a dead link. Move an unused file to the trash. Your score climbs as you go.
 
-Twelve checks, run one at a time so nothing times out.
+**No account. No API key. No setup screen.** The scan and every inline fix work the moment you activate the plugin.
 
-**Broken link checker** — checks the links in your recent posts and pages and reports only the ones that are genuinely gone. Only a 404 or 410 counts. Anything ambiguous is retried a different way and left alone rather than reported as a false alarm.
+= What it checks =
 
-**Missing alt text** — images your visitors using screen readers cannot see, and search engines cannot read.
+Twelve checks, run one at a time so they never time out — even on cheap shared hosting.
 
-**Missing meta descriptions** — published posts and pages with no SEO description, for Yoast SEO and RankMath.
+*   **Broken links** — the links in your 50 most recent posts and pages. Only links that are genuinely gone (404 or 410) are reported. Anything ambiguous is retried, and left out if it is still unclear, so you are not chasing false alarms.
+*   **Missing alt text** — images that screen readers and search engines cannot understand.
+*   **Missing meta descriptions** — published posts and pages with no SEO description. Works with Yoast SEO and Rank Math.
+*   **Oversized media** — images and files over 1 MB, with the space you would get back.
+*   **Orphaned files** — uploads that nothing on your site appears to use.
+*   **Plugin and core health** — pending updates, an unsupported PHP version, missing HTTPS, errors shown to visitors, and a stalled cron.
+*   **Images missing dimensions** — the cause of pages that jump around while they load, which Google measures as a Core Web Vital.
+*   **Images missing lazy loading** — images further down a page that load before anyone scrolls to them.
+*   **Exposed WordPress files** — readme.html, license.txt and debug logs left publicly readable. A debug log can contain server paths and passwords.
+*   **XML-RPC** — reported as a notice with the tradeoff explained, because the WordPress mobile app and Jetpack need it.
+*   **Thin content** — published pages under 300 words. Pages built from galleries, shortcodes or embeds are left out.
+*   **Accessibility basics** — links with no readable text, "click here" links, more than one main heading, and headings that skip a level.
 
-**Accessibility basics** — links that announce nothing to a screen reader, "click here" links, more than one main heading, and headings that skip a level. Structural checks only; it does not claim to be a full WCAG audit.
+= Fix problems where you find them =
 
-**Images missing dimensions** — the cause of pages that jump around while they load, which Google measures as a Core Web Vital.
+A list of problems is only useful if you can act on it. With **Quick Fix**, each issue row is its own repair tool:
 
-**Images missing lazy loading** — pictures further down a post that something has opted out, so visitors download them before they are ever seen.
+*   Write alt text for an image and press Enter.
+*   Replace a broken link with a working one — only that link's address changes, nothing else in the post.
+*   Move an unused file to the trash, with a confirmation step. It goes to the trash, never straight to permanent deletion.
 
-**Oversized media** — files big enough to slow your pages down, with the space you would get back.
+Every repair is checked against your user permissions and recorded in an audit log.
 
-**Orphaned files** — uploads that nothing on your site appears to use.
+= Fix dozens at once with AI (optional) =
 
-**Thin content** — published pages with very few words. Read with judgement: a contact page is supposed to be short, and pages built from a shortcode, gallery or embed are left out.
+Fifty images with no alt text? Writing them one by one is the job everyone puts off.
 
-**Plugin and core health** — pending updates, an unsupported PHP version, missing HTTPS, errors visible to visitors, a stalled cron.
+Add your own Anthropic (Claude) or OpenAI API key, and the alt text and meta description checks get a **Fix all with AI** button:
 
-**Exposed WordPress files** — readme.html, license.txt and a debug log left publicly readable. The first hands an attacker your exact version; the last can contain server paths and credentials.
+1.  You see the estimated cost before anything runs. Writing alt text for 30 images costs a fraction of one US cent on the recommended model.
+2.  AI writes a suggestion for every item.
+3.  You review each one next to what is there now: approve it, reject it, or edit it.
+4.  Only what you approved is saved.
 
-**XML-RPC** — reported as a notice, with the tradeoff stated plainly. It is a brute-force vector, but the WordPress mobile app and Jetpack need it, so this is only worth turning off if you use neither. Sites running Jetpack are skipped entirely.
+The details that matter:
 
-### Fix it from the report
+*   **Completely optional.** Without a key, the plugin works exactly the same and you will never see an AI button, banner or reminder.
+*   **You pay your provider directly, not us.** My Site Hand does not charge for AI or resell it.
+*   **A daily spend cap** ($1.00 unless you change it) stops AI requests for the day once it is reached.
+*   **Nothing is saved without your approval.** There is no "skip review" option.
+*   **AI only writes alt text and meta descriptions.** It never replaces links (it cannot know the right address) and never deletes files.
 
-A list of complaints is not much use on its own. Write alt text straight into the report, replace a dead link, or trash a file you no longer need — one row at a time, with the score climbing as you go.
+= Send the report to a client or your team =
 
-**No AI and no API key required for any of it.**
+Built for freelancers and agencies who look after other people's sites:
 
-Your score is kept over time, so you can watch the site improve, and you can have a short report emailed to you when something changes.
+*   **PDF** — a clean, printable report through your browser's own "Save as PDF".
+*   **CSV** — every issue as a row, ready for Excel or Google Sheets.
+*   **Shareable link** — a read-only page your client can open without logging in. It expires after 7, 30 or 90 days, and you can revoke it at any time.
 
-### Send the report to a client
+Shared reports show the score and how many issues each check found — never file names, page addresses, server paths, IDs, or version numbers. The two security checks are left out entirely. You see exactly what the recipient will see before you create the link.
 
-A report is more useful when the person who needs to act on it can read it.
+= Keep an eye on it automatically =
 
-*   **PDF** — opens a clean, printable page and your browser's own print dialog. Choose "Save as PDF". No bloated PDF library bundled into the plugin to do a job your browser already does well.
-*   **CSV** — every issue as a row: check, severity, issue, context, link and object ID. Opens correctly in Excel and Google Sheets, in any language.
-*   **A shareable link** — a public web page your client can open without a login, with an expiry you choose: 7, 30 or 90 days. There is no never-expires option.
+The site can scan itself weekly or monthly and email you a short report — but only when your score changes or new problems appear. No email when there is nothing new to say. Your score history is kept, so you can watch the site improve.
 
-Shared reports are **redacted on purpose**. They show the score, each check by name, and how many issues it found. They never show file names, page addresses, server paths, post or media IDs, edit links, or your plugin, theme, PHP and WordPress versions — and the two security checks are left out entirely, because publishing those would be publishing a vulnerability report about your own server. The page tells you exactly what a recipient will and will not see before you create the link, every link can be revoked instantly, and the report is a snapshot: re-scanning your site never changes what you already sent.
+= For developers: connect Claude, Cursor or VS Code (optional) =
 
-### Optional: let an AI assistant do the work
+My Site Hand is also an **MCP server**. MCP (Model Context Protocol) is the open standard that lets AI assistants such as Claude Desktop, Cursor and VS Code use tools. Connect one, and it can work on your site in plain language:
 
-Everything above works on its own. Connecting an AI assistant is an upgrade, not a requirement.
+*   Draft, edit and publish posts and pages.
+*   Review and update Yoast SEO or Rank Math metadata.
+*   Manage the media library, users and roles.
+*   Read error logs, cron status and site health details.
+*   List orders, low-stock products and coupons in WooCommerce.
 
-Built on the open standard **Model Context Protocol (MCP)** developed by Anthropic, this plugin exposes safely-gated capabilities to clients like **Claude Desktop**, **Cursor**, **VS Code** and **Windsurf**, so they can work on your site in plain language.
+That is 33 abilities on a standard site, or 45 with WooCommerce. Every ability is an individual switch. Access tokens are stored as SHA-256 hashes, shown once, scoped to the abilities you choose, and can be restricted to specific IP addresses. Every call is written to a searchable audit log.
 
-*   **Write and edit content** — draft, edit, format or publish posts and pages.
-*   **SEO audits** — scan Yoast or RankMath metadata, optimise it for a keyword, update titles and descriptions.
-*   **WooCommerce** — list low-stock items, draft products, check recent orders, summarise sales.
-*   **Diagnostics** — inspect PHP error logs, check loopback status, look up site details.
-*   **Zero-config setup** — no hand-editing hidden JSON files. Copy one command from your dashboard, paste it into your terminal, and it connects.
+Connecting an assistant needs Node.js on your own computer and HTTPS on your site. The scan, Quick Fix and AI Bulk Fix need neither.
 
-**Included modules:** Content (9 abilities), SEO (6), Diagnostics (7), Media (6), Users (5), WooCommerce (12, registers only when WooCommerce is active). That is 33 abilities on a standard install, or 45 with WooCommerce. Every one is an individual switch, and a token can only call what you allow.
+= Who it is for =
 
-### Security
+*   **Site owners** who want to know what is wrong without hiring someone to look.
+*   **Freelancers and agencies** who need a quick health check and a report they can send to a client.
+*   **Bloggers and shops** with years of images uploaded with no alt text.
+*   **Developers** who want an AI assistant that can safely work inside WordPress.
 
-*   API tokens are SHA-256 hashed — the raw token is shown once and never stored.
-*   Every token is scoped to specific abilities. A token can only do what you explicitly allow.
-*   Optional IP allowlist restricts a token to specific addresses or CIDR ranges.
-*   Tokens are sent via the Authorization header, never in the URL.
-*   Every action is written to a searchable audit log with configurable retention.
+= Translations =
 
-### What you need
-
-The site scan and inline fixing need none of the following. These apply only if you choose to connect an AI assistant:
-
-*   **Node.js** — the desktop bridge (`mcp-remote`) runs on your own computer.
-*   **HTTPS** — so your API tokens stay encrypted in transit.
-*   **Administrator access** — to generate tokens and toggle module permissions.
-
-### Help translate this plugin
-
-My Site Hand is available in English and Bengali. If you speak another language, you can help — no coding needed:
-
-https://translate.wordpress.org/projects/wp-plugins/my-site-hand/
-
-New to translating? Start here: https://make.wordpress.org/polyglots/handbook/translating/first-steps/
+Includes a Bengali (bn_BD) translation, and every string is ready for translation on translate.wordpress.org.
 
 == Installation ==
 
-Search for **My Site Hand** in your WordPress dashboard, install, and activate it. You land on Site Health and the first scan starts by itself. That is the whole setup.
+1.  In your dashboard, go to **Plugins → Add New**, search for **My Site Hand**, then click **Install Now** and **Activate**.
+2.  You land on **My Site Hand → Site Health** and your first scan starts by itself.
+3.  Open any check to see its issues, and fix them in place.
 
-Connecting an AI assistant is optional, and fully guided:
+That is the whole setup.
 
-1.  **Generate a token** — go to **My Site Hand > API Tokens** and click **Create Token**. Give it a label, e.g. "Claude Desktop".
-2.  **Open the How to Use page** in your dashboard.
-3.  **Run two commands** — one installs the `mcp-remote` bridge on your computer, the second (auto-generated, with your token) connects it.
-4.  **Restart** your AI client and start talking to your site.
+= Optional: AI Bulk Fix =
+
+1.  Get an API key from Anthropic (console.anthropic.com) or OpenAI (platform.openai.com).
+2.  Go to **My Site Hand → Settings → AI Assistance**, choose your provider and paste the key.
+3.  Click **Test connection**. It is free.
+4.  On the Site Health page, open **Missing Alt Text** or **Missing Meta Description** and click **Fix all with AI**.
+
+= Optional: connect Claude Desktop, Cursor or VS Code =
+
+1.  Go to **My Site Hand → API Tokens** and create a token.
+2.  Open **My Site Hand → How to use** and follow the two copy-and-paste steps for your app.
+3.  Restart your AI app and start asking it about your site.
 
 == Frequently Asked Questions ==
 
-= Is this a broken link checker? =
-Yes, among other things. It checks the links in your 50 most recent published posts and pages and reports the ones that are genuinely gone. Unlike a dedicated link crawler it does not run continuously in the background, so it will not slow your site down — it runs when you start it, or on a schedule you choose.
+= Is it free? =
+Yes. The scan, all twelve checks, Quick Fix, PDF and CSV export, share links and scheduled reports are free, with no account and no upsell. The only thing that can cost money is AI Bulk Fix, and only if you choose to add your own API key — your AI provider bills you directly for what you use.
+
+= Do I need an API key, an account or any setup? =
+No. Activate the plugin and the scan runs. An API key is only needed for the optional AI Bulk Fix, and a token only for connecting an AI assistant like Claude Desktop.
+
+= How do I find broken links on my WordPress site? =
+Install My Site Hand and the first scan checks the links in your 50 most recent posts and pages. Each broken link is listed with the post it is in, and you can replace it with a working address right in the report.
+
+= How do I add alt text to all my images at once? =
+Run a scan and open **Missing Alt Text**. You can type alt text into each row yourself (free), or add an Anthropic or OpenAI key and click **Fix all with AI** to get a suggestion for every image, review them, and apply the ones you approve.
+
+= Will AI change my site without asking? =
+Never. Every suggestion is shown to you first, and only what you approve is saved. You can edit any suggestion before applying it, and closing the review panel discards everything you did not apply.
+
+= How much does AI Bulk Fix cost? =
+It depends on your provider and model. On the recommended models, writing alt text for 30 images typically costs a fraction of one US cent. The plugin shows an estimate before every run and the actual cost after it. A daily spend cap, $1.00 unless you change it, stops requests once it is reached.
+
+= Where is my AI API key stored? =
+In your own WordPress database. It is only ever sent to the provider you chose, is never shown again after you save it, is never written to logs or error messages, and is deleted when you delete the plugin.
+
+= Does it work with Yoast SEO and Rank Math? =
+Yes. The meta description check reads and writes the description field of whichever of the two you use. Without either plugin the check is marked "not applicable" rather than reporting every page.
 
 = Will it report links that are not really broken? =
-It tries hard not to. Only 404 and 410 count as gone. Anything ambiguous — a 403, a 405, a server error — is retried a different way, and if it is still unclear the link is not reported at all. A single false alarm would make you distrust the whole report.
+It works hard not to. Only 404 and 410 responses count as broken. Anything ambiguous — a 403, a 405, a server error — is retried a different way, and if it is still unclear it is not reported.
 
-= Can it find images with no alt text? =
-Yes, and you can write the alt text straight into the report without opening the media library or the post editor. The score updates as you go.
+= Will the scan slow down my site? =
+No. It only runs when you start it, or on the schedule you choose, and it works in small batches so no single request runs long enough to time out. Scheduled scans skip the link check on sites with more than 500 published posts.
 
-= Does it check accessibility? =
-It checks four structural problems: links that announce nothing to a screen reader, "click here" link text, more than one H1 on a page, and heading levels that skip. It is a useful first pass, not a full WCAG audit, and it does not claim to be one.
-
-= Does it work with Yoast SEO and RankMath? =
-Yes. The missing meta description check reads whichever of the two is active.
-
-= Do I need an AI assistant, an API key or a token to use this? =
-No. The scan and inline fixing work on their own, with nothing to install and nothing to configure. Connecting Claude, Cursor or VS Code is an optional upgrade.
-
-= Does the scan slow my site down? =
-No. It runs only when you start it, or on the schedule you choose, and it works in small batches so no single request runs long enough to time out. Scheduled scans skip the link check on sites with more than 500 published posts.
-
-= What does a shared report link show the person I send it to? =
-The score, the name of each check, and how many issues each one found. Nothing else. No file names, no page addresses, no server paths, no post or media IDs, no edit links, and no plugin, theme, PHP or WordPress version numbers. The two security checks are excluded from public reports entirely. Every link expires — 7, 30 or 90 days, your choice — and you can revoke one at any time.
-
-= Does the "Download PDF" button make a PDF on my server? =
-No, and deliberately so. It opens a clean printable page and your browser's own print dialog, where you choose "Save as PDF". Bundling a PDF library would multiply the size of the plugin to do something every browser already does well.
+= Can I send the report to a client? =
+Yes. Save it as a PDF, export a CSV, or create a share link that opens without a login. Share links show scores and counts only, expire after 7, 30 or 90 days, and can be revoked at any time.
 
 = Should I turn XML-RPC off because the scan mentions it? =
-Only if you do not use the WordPress mobile app, Jetpack, or a desktop publishing tool — all of which need it. That is why it is reported as a notice rather than a warning, and why sites running Jetpack are skipped entirely. Disabling it on a site that needs it breaks that site, which is worse than leaving it alone.
+Only if you do not use the WordPress mobile app, Jetpack, or a desktop publishing tool, all of which need it. That is why it is reported as a notice, and why sites running Jetpack are skipped.
 
-= Do I need Node.js? =
-Not for the scan or inline fixing. Node.js is only needed if you choose to connect an AI assistant, because the desktop bridge (`mcp-remote`) runs on your own computer.
-
-= Is this plugin secure? =
-API tokens are SHA-256 hashed and shown once. You choose exactly which abilities each token may call, and you can revoke access instantly. The built-in audit log records what ran, who ran it, and when.
-
-= What AI applications are supported? =
-Any client that supports the Model Context Protocol (MCP): **Claude Desktop**, **Cursor**, **VS Code** via an MCP extension, and **Windsurf**.
+= Does the "Download PDF" button create a PDF on my server? =
+No. It opens a clean printable page and your browser's own print dialog, where you choose "Save as PDF". That keeps the plugin small and works the same in every browser.
 
 = Does this send my data to third-party servers? =
-No. MCP communication happens directly between your local AI client and your WordPress site. The plugin does not track, collect or store your data on external servers. The only outbound requests are the link checks described under External Services.
+Not unless you set up AI Bulk Fix. The scan, Quick Fix, reports and share links all run on your own site. If you add an AI key and start a run, the details needed for each suggestion are sent to the provider you chose — see External Services below. When you connect an AI assistant over MCP, it talks directly to your site.
+
+= What AI apps can connect over MCP? =
+Any app that supports the Model Context Protocol, including Claude Desktop, Cursor, VS Code with an MCP extension, and Windsurf.
+
+= Do I need Node.js? =
+Only to connect an AI assistant over MCP, because the small bridge it uses (mcp-remote) runs on your own computer. The scan, Quick Fix and AI Bulk Fix do not need it.
 
 == Screenshots ==
 
-1. One click, no setup at all. Broken links, missing alt text, missing meta descriptions, oversized media, orphaned files, security and accessibility problems — scored out of 100.
-2. Fix it from the report. Write alt text, replace a dead link or trash a file you no longer need. No AI and no API key.
-3. Twelve checks, run one at a time so nothing times out. Results appear as they land, and you can cancel at any point.
-4. Every scan is kept, so you can watch the score climb. The optional email arrives only when something actually changed.
-5. Send the report on. Save it as a PDF, export it as a CSV, or create a public link with an expiry you choose. Before you create one you are told exactly what the recipient will and will not see.
-6. Set the schedule once and leave it. Choose how often the site scans itself and where the report goes — or switch it off entirely.
-7. The dashboard opens with your health score, then the MCP endpoint, live figures and the most recent calls.
-8. Connecting Claude Desktop, Cursor or VS Code is the optional upgrade — the scan and inline fixing need none of it.
-9. Every ability is its own switch, and every token is scoped to exactly what you allow. Tokens are SHA-256 hashed and shown once.
-10. Every call recorded with its payload, duration and the exact reason it failed. Inline repairs are logged here too. Exportable to CSV.
+1. One click and no setup: a health score out of 100 and a plain list of what is wrong — broken links, missing alt text and meta descriptions, oversized and unused files, security and accessibility problems.
+2. Quick Fix. Write alt text, replace a dead link or trash an unused file straight from the report. No AI and no API key needed.
+3. Twelve checks run one at a time, so nothing times out. Results appear as they finish, and you can cancel at any point.
+4. Every scan is kept, so you can watch your score improve. The optional email only arrives when something changed.
+5. The dashboard opens with your health score, then the MCP endpoint, live figures and the most recent AI calls.
+6. Choose how often the site scans itself and where the report goes, or switch it off. Rate limits and log retention live here too.
+7. Connecting Claude Desktop, Cursor or VS Code is an optional extra — the scan and Quick Fix need none of it.
+8. Every ability is its own switch, and every token is limited to exactly what you allow. Tokens are SHA-256 hashed and shown once.
+9. Every call is recorded with its input, duration and the exact reason it failed. Quick Fix and AI Bulk Fix repairs are logged here too. Exportable to CSV.
+10. Send the report on as a PDF, a CSV, or a public link with an expiry you choose. You see exactly what the recipient will see first — scores and counts, never a file name, an address or a version number.
+11. AI Bulk Fix, entirely optional. Each proposed alt text is shown next to what is there now — approve, reject or edit it, and only what you approved is saved. The estimated cost is shown before anything runs.
 
 == Changelog ==
+
+= 1.3.0 - 11 October 2026 =
+*   **New: AI Bulk Fix.** Generate alt text and meta descriptions for every flagged item at once, review each proposal, edit anything you want to change, then apply only what you approved.
+*   **New:** Bring your own Anthropic or OpenAI key, with a daily spend cap and a usage readout.
+*   **Fixed:** In Orphan Media, the "Move this file to the trash?" confirmation showed beside the Move to trash button before it was clicked. It now appears only after you click.
+*   Everything else is unchanged. The scan, Quick Fix, exports, shared reports and MCP all work exactly as before, with no API key required.
 
 = 1.2.0 - 6 September 2026 =
 *   **New: six more checks** — image dimensions, lazy loading, exposed WordPress files, XML-RPC, thin content, and accessibility basics. Twelve checks in total.
@@ -206,18 +234,21 @@ No. MCP communication happens directly between your local AI client and your Wor
 *   Added a "How to Use" shortcut link directly on the Plugins page.
 
 = 1.0.0 =
-*   Official initial release.
+*   Official Initial Release.
 *   Automated zero-config setup for Claude Desktop.
 *   Support for Content, SEO (Yoast, RankMath), WooCommerce, and Diagnostics.
 *   Secure token management and real-time audit logs.
 
 == Upgrade Notice ==
 
+= 1.3.0 =
+Adds optional AI bulk fixing for alt text and meta descriptions. Everything from 1.2.0 works exactly as before with no API key. Your existing scans, tokens and MCP connection are untouched.
+
 = 1.2.0 =
 Six new checks including security and accessibility, plus PDF, CSV and shareable report links. Existing scans, tokens and MCP connections are unchanged.
 
 = 1.1.0 =
-Adds a one-click site scan with inline fixing — no setup, no API key. Your existing MCP connection, tokens and audit history are unchanged. If screens look unstyled after updating, refresh once.
+Adds a one-click Site Health scan with inline Quick Fix — no setup, no API key. Your existing MCP connection, tokens and audit history are unchanged. If screens look unstyled after updating, refresh once.
 
 = 1.0.2 =
 Security update. Token permissions are now enforced strictly. Your existing tokens are migrated automatically and will keep working. Please review your tokens after updating to narrow their scope.
@@ -232,6 +263,12 @@ The Broken Links check in the Site Health scan sends HTTP HEAD requests (and, wh
 
 = Requests this plugin makes to your own site =
 The Exposed WordPress Files and XML-RPC checks ask your own site, over HTTP, whether /readme.html, /license.txt, /wp-config-sample.php, /wp-content/debug.log and /xmlrpc.php answer to an anonymous visitor. These are loopback requests to your own domain, not to any third party, and no data is sent in them. Results are cached for 12 hours. If your host blocks loopback requests, both checks report that they could not run rather than reporting your files as safe.
+
+= AI Bulk Fix: Anthropic API (optional) =
+Only if you add an Anthropic API key in **My Site Hand → Settings → AI Assistance** and choose Anthropic as the provider. When you press **Fix all with AI** and then **Write suggestions**, the plugin sends a request to https://api.anthropic.com/v1/messages containing, for each item: for images, the file name, title, caption, description and the title of the page using the image; for posts and pages, the title, excerpt and up to 1,500 characters of text. Pressing **Test connection** sends a request to https://api.anthropic.com/v1/models, which carries no site content. Your API key is sent in the request header. Nothing is sent until you start a run, and nothing at all if no key is stored. Anthropic's terms: https://www.anthropic.com/legal/commercial-terms — privacy policy: https://www.anthropic.com/legal/privacy
+
+= AI Bulk Fix: OpenAI API (optional) =
+Only if you add an OpenAI API key in **My Site Hand → Settings → AI Assistance** and choose OpenAI as the provider. The same data described above for Anthropic is sent to https://api.openai.com/v1/chat/completions, and **Test connection** sends a request to https://api.openai.com/v1/models. Nothing is sent until you start a run, and nothing at all if no key is stored. OpenAI's terms: https://openai.com/policies/terms-of-use — privacy policy: https://openai.com/policies/privacy-policy
 
 = Shared report links =
 Creating a share link stores a redacted snapshot of your scan in your own database and serves it from your own site at a tokenized URL. Nothing is uploaded anywhere. The page is sent with X-Robots-Tag: noindex, nofollow, every link expires, and you can revoke one at any time.

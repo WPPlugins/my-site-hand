@@ -7,12 +7,17 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'MySiteHand\\AI_Manager' => $baseDir . '/includes/ai/class-ai-manager.php',
+    'MySiteHand\\AI_Provider_Anthropic' => $baseDir . '/includes/ai/class-ai-provider-anthropic.php',
+    'MySiteHand\\AI_Provider_Base' => $baseDir . '/includes/ai/class-ai-provider-base.php',
+    'MySiteHand\\AI_Provider_OpenAI' => $baseDir . '/includes/ai/class-ai-provider-openai.php',
     'MySiteHand\\Abilities_Registry' => $baseDir . '/includes/class-abilities-registry.php',
     'MySiteHand\\Admin\\Admin' => $baseDir . '/admin/class-admin.php',
     'MySiteHand\\Api\\Rest_Controller' => $baseDir . '/api/class-rest-controller.php',
     'MySiteHand\\Audit_Logger' => $baseDir . '/includes/class-audit-logger.php',
     'MySiteHand\\Auth_Manager' => $baseDir . '/includes/class-auth-manager.php',
     'MySiteHand\\Autoloader' => $baseDir . '/includes/class-autoloader.php',
+    'MySiteHand\\Bulk_Fix_Manager' => $baseDir . '/includes/ai/class-bulk-fix-manager.php',
     'MySiteHand\\Cache_Manager' => $baseDir . '/includes/class-cache-manager.php',
     'MySiteHand\\Check_Accessibility_Basics' => $baseDir . '/includes/health/class-check-accessibility-basics.php',
     'MySiteHand\\Check_Broken_Links' => $baseDir . '/includes/health/class-check-broken-links.php',

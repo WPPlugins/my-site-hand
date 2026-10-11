@@ -96,6 +96,13 @@ class Plugin {
 	private ?Health_Reporter $health_reporter = null;
 
 	/**
+	 * Optional AI provider layer. Inert until a key is stored.
+	 *
+	 * @var AI_Manager|null
+	 */
+	private ?AI_Manager $ai_manager = null;
+
+	/**
 	 * Private constructor — use get_instance().
 	 */
 	private function __construct() {}
@@ -150,6 +157,10 @@ class Plugin {
 		$this->site_health_scanner = new Site_Health_Scanner( $this->cache_manager );
 		$this->health_reporter     = new Health_Reporter( $this->site_health_scanner );
 		$this->health_reporter->init();
+
+		// Constructing this makes no request and reads no option; with no key
+		// stored it never does anything at all.
+		$this->ai_manager = new AI_Manager();
 
 		// Make services accessible globally via plugin instance.
 		Error_Handler::init();
@@ -298,6 +309,7 @@ class Plugin {
 		add_action( 'wp_ajax_my_site_hand_toggle_module', [ $this, 'ajax_toggle_module' ] );
 		add_action( 'wp_ajax_my_site_hand_run_diagnostic', [ $this, 'ajax_run_diagnostic' ] );
 		add_action( 'wp_ajax_my_site_hand_fix_action', [ $this, 'ajax_fix_action' ] );
+		add_action( 'wp_ajax_my_site_hand_ai_test_connection', [ $this, 'ajax_ai_test_connection' ] );
 	}
 
 	/**
@@ -448,6 +460,10 @@ class Plugin {
 			'mysitehand_weekly_report_enabled',
 			'mysitehand_weekly_report_email',
 			'mysitehand_report_frequency',
+			AI_Manager::OPTION_PROVIDER,
+			AI_Manager::OPTION_API_KEY,
+			AI_Manager::OPTION_MODEL,
+			AI_Manager::OPTION_DAILY_CAP,
 		];
 
 		$option_name = sanitize_key( wp_unslash( $_POST['option_name'] ?? '' ) );
@@ -474,6 +490,35 @@ class Plugin {
 			}
 		} elseif ( 'mysitehand_report_frequency' === $option_name ) {
 			$option_value = in_array( $option_value, [ 'weekly', 'monthly', 'never' ], true ) ? $option_value : 'weekly';
+		} elseif ( AI_Manager::OPTION_PROVIDER === $option_name ) {
+			$option_value = array_key_exists( $option_value, $this->ai_manager->get_providers() ) ? $option_value : '';
+		} elseif ( AI_Manager::OPTION_API_KEY === $option_name ) {
+			$option_value = AI_Manager::sanitize_api_key( (string) $option_value );
+
+			// The rejected value is not echoed back, not even in part.
+			if ( null === $option_value ) {
+				wp_send_json_error( [ 'message' => __( 'That does not look like an API key. Paste it again, without spaces or quotes.', 'my-site-hand' ) ], 400 );
+			}
+
+			update_option( $option_name, $option_value, false );
+
+			// The browser gets the masked form back so it can show what is
+			// stored, and never the key itself.
+			wp_send_json_success(
+				[
+					'saved'  => true,
+					'masked' => AI_Manager::mask_key( $option_value ),
+				]
+			);
+		} elseif ( AI_Manager::OPTION_MODEL === $option_name ) {
+			$option_value = sanitize_text_field( $option_value );
+			$provider     = $this->ai_manager->get_active_provider();
+
+			if ( null === $provider || ! array_key_exists( $option_value, $provider->get_models() ) ) {
+				wp_send_json_error( [ 'message' => __( 'That model is not offered by the selected provider.', 'my-site-hand' ) ], 400 );
+			}
+		} elseif ( AI_Manager::OPTION_DAILY_CAP === $option_name ) {
+			$option_value = round( max( 0, min( 1000, (float) $option_value ) ), 2 );
 		} elseif ( 'mysitehand_log_level' === $option_name ) {
 			$option_value = in_array( $option_value, [ 'all', 'errors-only', 'none' ], true ) ? $option_value : 'all';
 		} else {
@@ -534,6 +579,30 @@ class Plugin {
 			default:
 				wp_send_json_error( [ 'message' => __( 'Unknown fix action.', 'my-site-hand' ) ], 400 );
 		}
+	}
+
+	/**
+	 * AJAX: test the stored AI key against the selected provider.
+	 *
+	 * Tests the key already saved rather than one sent from the browser, so
+	 * the key never has to travel back to the page to be tested.
+	 *
+	 * @return void
+	 */
+	public function ajax_ai_test_connection(): void {
+		check_ajax_referer( 'my_site_hand_admin', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Permission denied.', 'my-site-hand' ) ], 403 );
+		}
+
+		$result = $this->ai_manager->test_connection();
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( [ 'message' => $result->get_error_message() ], 400 );
+		}
+
+		wp_send_json_success( [ 'message' => __( 'Connected. Your key works.', 'my-site-hand' ) ] );
 	}
 
 	/**
@@ -631,6 +700,15 @@ class Plugin {
 	 */
 	public function get_health_reporter(): Health_Reporter {
 		return $this->health_reporter;
+	}
+
+	/**
+	 * Get the AI manager.
+	 *
+	 * @return AI_Manager
+	 */
+	public function get_ai_manager(): AI_Manager {
+		return $this->ai_manager;
 	}
 
 	/**

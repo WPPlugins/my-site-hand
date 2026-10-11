@@ -281,6 +281,21 @@ class Admin
 					'caps' => \MySiteHand\Site_Health_Scanner::CHECK_CAPS,
 				]
 			);
+
+			$this->enqueue_ai_bulk_fix();
+		}
+
+		// AI Assistance settings.
+		if (str_contains($hook, 'my-site-hand-settings')) {
+			wp_enqueue_script(
+				'msh-ai-settings',
+				MYSITEHAND_URL . 'assets/js/ai-settings.js',
+				['mysitehand-admin', 'wp-i18n'],
+				MYSITEHAND_VERSION,
+				true
+			);
+
+			$this->set_script_translations('msh-ai-settings');
 		}
 
 		// Localized data for JavaScript.
@@ -302,6 +317,87 @@ class Admin
 					'error' => __('An error occurred. Please try again.', 'my-site-hand'),
 					'cacheCleared' => __('Cache cleared!', 'my-site-hand'),
 				],
+			]
+		);
+	}
+
+	/**
+	 * Enqueue the AI Bulk Fix review panel, only when AI is configured.
+	 *
+	 * With no API key this returns before doing anything, so the Site Health
+	 * page loads exactly the scripts and data it did before AI existed.
+	 *
+	 * @return void
+	 */
+	private function enqueue_ai_bulk_fix(): void
+	{
+		$plugin = \MySiteHand\Plugin::get_instance();
+		$ai = $plugin->get_ai_manager();
+
+		if (!$ai->is_configured()) {
+			return;
+		}
+
+		$scanner = $plugin->get_site_health_scanner();
+		$checks = [];
+
+		foreach (\MySiteHand\Bulk_Fix_Manager::SUPPORTED_CHECKS as $check_id) {
+			$check = $scanner->get_check($check_id);
+
+			if (null === $check || !$check->is_applicable()) {
+				continue;
+			}
+
+			[$input_tokens, $output_tokens] = \MySiteHand\Bulk_Fix_Manager::ESTIMATED_TOKENS[$check_id];
+
+			$checks[$check_id] = [
+				'kind' => 'missing-alt-text' === $check_id ? 'alt' : 'meta',
+				'maxLength' => 'missing-alt-text' === $check_id
+					? \MySiteHand\Bulk_Fix_Manager::ALT_MAX - 1
+					: \MySiteHand\Bulk_Fix_Manager::META_MAX,
+				'costPerItem' => $ai->estimate_cost($input_tokens, $output_tokens, $ai->get_model()),
+			];
+		}
+
+		if (empty($checks)) {
+			return;
+		}
+
+		wp_enqueue_script(
+			'msh-health-ai-fix',
+			MYSITEHAND_URL . 'assets/js/health-ai-fix.js',
+			['msh-health-scan', 'wp-i18n'],
+			MYSITEHAND_VERSION,
+			true
+		);
+
+		$this->set_script_translations('msh-health-ai-fix');
+
+		$provider = $ai->get_active_provider();
+		$models = null !== $provider ? $provider->get_models() : [];
+		$model = $ai->get_model();
+
+		wp_localize_script(
+			'msh-health-ai-fix',
+			'mshAiFix',
+			[
+				'restUrl' => rest_url('my-site-hand/v1/health/'),
+				'nonce' => wp_create_nonce('wp_rest'),
+				'checks' => $checks,
+				'generateBatch' => \MySiteHand\Bulk_Fix_Manager::GENERATE_BATCH,
+				'applyBatch' => \MySiteHand\Bulk_Fix_Manager::APPLY_BATCH,
+				'todaySpend' => $ai->get_usage('today')['cost'],
+				'dailyCap' => $ai->get_daily_cap(),
+				// Never the key. Only which service, and which model.
+				'providerLabel' => null !== $provider
+					? sprintf(
+						/* translators: 1: AI provider name, 2: model name */
+						__('%1$s, %2$s', 'my-site-hand'),
+						$provider->get_label(),
+						$model
+					)
+					: '',
+				'modelLabel' => $models[$model] ?? $model,
 			]
 		);
 	}

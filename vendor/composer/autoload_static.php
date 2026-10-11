@@ -8,12 +8,17 @@ class ComposerStaticInit62af73b65723548643c573aa2be8003e
 {
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'MySiteHand\\AI_Manager' => __DIR__ . '/../..' . '/includes/ai/class-ai-manager.php',
+        'MySiteHand\\AI_Provider_Anthropic' => __DIR__ . '/../..' . '/includes/ai/class-ai-provider-anthropic.php',
+        'MySiteHand\\AI_Provider_Base' => __DIR__ . '/../..' . '/includes/ai/class-ai-provider-base.php',
+        'MySiteHand\\AI_Provider_OpenAI' => __DIR__ . '/../..' . '/includes/ai/class-ai-provider-openai.php',
         'MySiteHand\\Abilities_Registry' => __DIR__ . '/../..' . '/includes/class-abilities-registry.php',
         'MySiteHand\\Admin\\Admin' => __DIR__ . '/../..' . '/admin/class-admin.php',
         'MySiteHand\\Api\\Rest_Controller' => __DIR__ . '/../..' . '/api/class-rest-controller.php',
         'MySiteHand\\Audit_Logger' => __DIR__ . '/../..' . '/includes/class-audit-logger.php',
         'MySiteHand\\Auth_Manager' => __DIR__ . '/../..' . '/includes/class-auth-manager.php',
         'MySiteHand\\Autoloader' => __DIR__ . '/../..' . '/includes/class-autoloader.php',
+        'MySiteHand\\Bulk_Fix_Manager' => __DIR__ . '/../..' . '/includes/ai/class-bulk-fix-manager.php',
         'MySiteHand\\Cache_Manager' => __DIR__ . '/../..' . '/includes/class-cache-manager.php',
         'MySiteHand\\Check_Accessibility_Basics' => __DIR__ . '/../..' . '/includes/health/class-check-accessibility-basics.php',
         'MySiteHand\\Check_Broken_Links' => __DIR__ . '/../..' . '/includes/health/class-check-broken-links.php',

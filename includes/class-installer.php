@@ -159,6 +159,13 @@ class Installer {
 			'mysitehand_weekly_report_enabled'  => true,
 			'mysitehand_weekly_report_email'    => get_option( 'admin_email' ),
 			'mysitehand_report_frequency'       => 'weekly',
+			// Optional AI assistance. Empty provider and key mean "off", and
+			// off is the default: nothing AI-related appears until a key is
+			// pasted into Settings.
+			AI_Manager::OPTION_PROVIDER           => '',
+			AI_Manager::OPTION_API_KEY            => '',
+			AI_Manager::OPTION_MODEL              => '',
+			AI_Manager::OPTION_DAILY_CAP          => AI_Manager::DEFAULT_DAILY_CAP,
 		];
 
 		foreach ( $defaults as $option => $value ) {
