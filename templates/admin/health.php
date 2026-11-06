@@ -102,6 +102,7 @@ endif;
 
 	<div class="msh-main-content">
 		<div class="msh-container">
+			<?php require MYSITEHAND_PATH . 'templates/partials/welcome.php'; ?>
 
 			<div class="msh-health" id="msh-health" data-has-report="<?php echo $my_site_hand_has_report ? '1' : '0'; ?>"
 				data-autostart="<?php echo $my_site_hand_autostart ? '1' : '0'; ?>">

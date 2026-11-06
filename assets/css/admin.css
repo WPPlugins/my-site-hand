@@ -5054,3 +5054,102 @@
 		flex-basis: auto;
 	}
 }
+
+/* ============================================================
+   1.4.0: dashboard top cards and the welcome panel
+   ============================================================ */
+.msh-dash-top {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 18px;
+	margin-bottom: 18px;
+}
+
+.msh-dash-top .msh-dash-health {
+	margin-bottom: 0;
+}
+
+.msh-dash-build {
+	border-color: var(--msh-cl);
+	background: var(--msh-cw);
+}
+
+.msh-welcome {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px 32px;
+	margin: 0 0 24px;
+	padding: 22px 56px 22px 24px;
+	background: var(--msh-s);
+	border: 1px solid var(--msh-c);
+}
+
+.msh-welcome-text {
+	flex: 1 1 280px;
+}
+
+.msh-welcome h2 {
+	margin: 0 0 6px;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.msh-welcome-text p:last-child {
+	margin: 0;
+	color: var(--msh-n7);
+}
+
+.msh-welcome-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	flex: 2 1 420px;
+}
+
+.msh-welcome-option {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1 1 200px;
+	padding: 14px 16px;
+	color: var(--msh-k);
+	text-decoration: none;
+	border: 1px solid var(--msh-n3);
+	background: var(--msh-n1);
+}
+
+.msh-welcome-option:hover,
+.msh-welcome-option:focus {
+	color: var(--msh-c2);
+	border-color: var(--msh-c);
+	background: var(--msh-cw);
+	box-shadow: none;
+}
+
+.msh-welcome-option span {
+	font-size: 13px;
+	color: var(--msh-n7);
+}
+
+.msh-welcome-close {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	width: 32px;
+	height: 32px;
+	font-size: 22px;
+	line-height: 1;
+	color: var(--msh-n6);
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.msh-welcome-close:hover,
+.msh-welcome-close:focus-visible {
+	color: var(--msh-k);
+	background: var(--msh-n1);
+}

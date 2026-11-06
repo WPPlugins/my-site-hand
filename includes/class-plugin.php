@@ -16,6 +16,7 @@ use MySiteHand\Modules\Module_Woocommerce;
 use MySiteHand\Modules\Module_Diagnostics;
 use MySiteHand\Modules\Module_Media;
 use MySiteHand\Modules\Module_Users;
+use MySiteHand\Modules\Module_Site_Builder;
 
 /**
  * Plugin class.
@@ -103,6 +104,27 @@ class Plugin {
 	private ?AI_Manager $ai_manager = null;
 
 	/**
+	 * Site builder service.
+	 *
+	 * @var Site_Builder|null
+	 */
+	private ?Site_Builder $site_builder = null;
+
+	/**
+	 * Live preview of staged builds.
+	 *
+	 * @var Site_Preview|null
+	 */
+	private ?Site_Preview $site_preview = null;
+
+	/**
+	 * Apply and undo for staged builds.
+	 *
+	 * @var Site_Applier|null
+	 */
+	private ?Site_Applier $site_applier = null;
+
+	/**
 	 * Private constructor — use get_instance().
 	 */
 	private function __construct() {}
@@ -133,6 +155,7 @@ class Plugin {
 		$this->register_health_checks();
 		$this->boot_mcp_server();
 		$this->register_cron_callbacks();
+		$this->register_cli_commands();
 
 		if ( is_admin() ) {
 			$this->boot_admin();
@@ -162,6 +185,16 @@ class Plugin {
 		// stored it never does anything at all.
 		$this->ai_manager = new AI_Manager();
 
+		// Reads bundled packages and the user's own staged build only.
+		$this->site_builder = new Site_Builder();
+		add_action( 'init', [ Staged_Sites::class, 'register_post_type' ] );
+
+		// Inert unless the request carries a preview token.
+		$this->site_preview = new Site_Preview( $this->site_builder );
+		$this->site_preview->init();
+
+		$this->site_applier = new Site_Applier( $this->site_builder );
+
 		// Make services accessible globally via plugin instance.
 		Error_Handler::init();
 	}
@@ -178,6 +211,8 @@ class Plugin {
 			'diagnostics' => Module_Diagnostics::class,
 			'media'       => Module_Media::class,
 			'users'       => Module_Users::class,
+			// Added in 1.4.0. Works with no AI key: MCP clients bring their own.
+			'site-builder' => Module_Site_Builder::class,
 		];
 
 		// Only add WooCommerce module if WooCommerce is active.
@@ -273,6 +308,20 @@ class Plugin {
 			$this->cache_manager
 		);
 		add_action( 'rest_api_init', [ $rest_controller, 'register_routes' ] );
+
+		$builder_controller = new \MySiteHand\Api\Site_Builder_Controller( $this->audit_logger );
+		add_action( 'rest_api_init', [ $builder_controller, 'register_routes' ] );
+	}
+
+	/**
+	 * Register WP-CLI commands. Does nothing outside WP-CLI.
+	 *
+	 * @return void
+	 */
+	private function register_cli_commands(): void {
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'my-site-hand', Site_Builder_CLI::class );
+		}
 	}
 
 	/**
@@ -618,6 +667,9 @@ class Plugin {
 		// Expired share links ride the existing daily cleanup rather than
 		// getting a cron event of their own.
 		add_action( 'my_site_hand_cleanup_logs', [ new Shared_Reports(), 'purge_expired' ] );
+
+		// Staged builds older than a week ride the same daily event.
+		add_action( 'my_site_hand_cleanup_logs', [ $this->site_builder->staged(), 'cleanup' ] );
 	}
 
 	/**
@@ -709,6 +761,33 @@ class Plugin {
 	 */
 	public function get_ai_manager(): AI_Manager {
 		return $this->ai_manager;
+	}
+
+	/**
+	 * Get the site builder service.
+	 *
+	 * @return Site_Builder
+	 */
+	public function get_site_builder(): Site_Builder {
+		return $this->site_builder;
+	}
+
+	/**
+	 * Get the site preview service.
+	 *
+	 * @return Site_Preview
+	 */
+	public function get_site_preview(): Site_Preview {
+		return $this->site_preview;
+	}
+
+	/**
+	 * Get the apply and undo service.
+	 *
+	 * @return Site_Applier
+	 */
+	public function get_site_applier(): Site_Applier {
+		return $this->site_applier;
 	}
 
 	/**

@@ -532,6 +532,25 @@
 	});
 
 	/** -----------------------------------------------------------------------
+	 * Welcome panel: dismiss once, per user.
+	 * ---------------------------------------------------------------------- */
+	document.addEventListener('click', function (e) {
+		const close = e.target && e.target.closest ? e.target.closest('#msh-welcome-close') : null;
+		if (!close || !window.mysitehandAdmin) {
+			return;
+		}
+		const panel = document.getElementById('msh-welcome');
+		if (panel) {
+			panel.remove();
+		}
+		fetch(window.mysitehandAdmin.restUrl + 'builder/welcome', {
+			method: 'DELETE',
+			credentials: 'same-origin',
+			headers: { 'X-WP-Nonce': window.mysitehandAdmin.restNonce },
+		});
+	});
+
+	/** -----------------------------------------------------------------------
 	 * Register AJAX handlers (danger zone, save option)
 	 * ---------------------------------------------------------------------- */
 	// Register WordPress AJAX actions via PHP (see class-plugin.php boot).
